@@ -11,5 +11,9 @@
     "run_worker_first": [
       "/api/analyze"
     ]
+  },
+  "keep_vars": true,
+  "vars": {
+    "GEMINI_MODEL": "gemini-3.1-flash-lite"
   }
 }

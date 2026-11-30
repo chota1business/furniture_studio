@@ -7,7 +7,7 @@ Open `index.html` in a desktop browser (or serve the folder with `python -m http
 
 1. In Workers & Pages, select **Create application**, connect GitHub, and select `chota1business/furniture_studio`.
 2. Set the Worker name to `furniture-studio`, production branch to `main`, root directory to the repository root, build command to `npm run build:cloudflare`, and deploy command to `npx wrangler deploy`.
-3. After deployment, open the Worker's **Settings → Variables and Secrets**. Add `GEMINI_API_KEY` from [Google AI Studio](https://aistudio.google.com/app/apikey) and a long random `APP_ACCESS_CODE` as runtime secrets. Enter the workshop code in the app to enable photo analysis. `GEMINI_MODEL` is optional and defaults to `gemini-3.5-flash`.
+3. After deployment, open the Worker's **Settings → Variables and Secrets**. Add `GEMINI_API_KEY` from [Google AI Studio](https://aistudio.google.com/app/apikey) and a long random `APP_ACCESS_CODE` as runtime secrets. Enter the workshop code in the app to enable photo analysis. The Worker uses `gemini-3.1-flash-lite` for photo analysis, as configured in `wrangler.jsonc`.
 4. Open the `workers.dev` URL. Load the sample chair for a manual-mode smoke test, then upload a photo and test Gemini with the workshop code.
 
 ## Print workflow
