@@ -3,11 +3,12 @@
 ## Quick trial
 Open `index.html` in a desktop browser (or serve the folder with `python -m http.server 8080`). Select **Load sample chair** to see the sample parts and concept views. Upload a new photo, add a part, set its dimensions, and trace its outline and any holes. The manual mode needs no API key. Save/open project JSON locally. No login or cloud database is implemented.
 
-## Deploy for manufacturer use
-1. Upload this folder (including `api`, `assets`, `index.html`, `package.json`, `vercel.json`) to a **private** GitHub repository.
-2. Import the repository into Vercel as an Other project, no build command, root directory `.`. Deploy. Share its generated HTTPS URL with the manufacturer. Confirm your hosting plan permits commercial use.
-3. Create a Gemini API key in [Google AI Studio](https://aistudio.google.com/app/apikey). In Vercel, add `GEMINI_API_KEY` and a long random `APP_ACCESS_CODE` as Production secrets. Set `GEMINI_MODEL` only to override the default `gemini-3.5-flash`. Changes to environment variables require a new deployment. The workshop code gates the AI endpoint. Keep the key and code out of Git and share only the workshop code with authorized users.
-4. Test an actual photo on the hosted URL; inspect the AI parts, edit dimensions and trace outlines manually where necessary. AI endpoint is included but not live-tested against the live Gemini API in this prototype. Images are sent to the AI provider only when AI is requested; do not upload sensitive or proprietary designs without permission. Local project JSON contains reference images.
+## Deploy on Cloudflare Workers
+
+1. In Workers & Pages, select **Create application**, connect GitHub, and select `chota1business/furniture_studio`.
+2. Set the Worker name to `furniture-studio`, production branch to `main`, root directory to the repository root, build command to `npm run build:cloudflare`, and deploy command to `npx wrangler deploy`.
+3. After deployment, open the Worker's **Settings → Variables and Secrets**. Add `GEMINI_API_KEY` from [Google AI Studio](https://aistudio.google.com/app/apikey) and a long random `APP_ACCESS_CODE` as runtime secrets. Enter the workshop code in the app to enable photo analysis. `GEMINI_MODEL` is optional and defaults to `gemini-3.5-flash`.
+4. Open the `workers.dev` URL. Load the sample chair for a manual-mode smoke test, then upload a photo and test Gemini with the workshop code.
 
 ## Print workflow
 - Reference views and sample are estimates; not orthographic reconstruction. Capture side/front/top straight-on photos with known dimensions in the same plane. Manual trace independently scales horizontal and vertical bounding extents; perspective is NOT corrected. Curves are polylines, not CNC-certified splines. Only planar parts are supported. Compound curves, hidden joints, joinery allowances, strength, load testing and fit require qualified manufacturer review.
