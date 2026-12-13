@@ -10,6 +10,14 @@ Open `index.html` in a desktop browser (or serve the folder with `python -m http
 3. After deployment, open the Worker's **Settings → Variables and Secrets**. Add `GEMINI_API_KEY` from [Google AI Studio](https://aistudio.google.com/app/apikey) and a long random `APP_ACCESS_CODE` as runtime secrets. Enter the workshop code in the app to enable photo analysis. The Worker uses `gemini-3.1-flash-lite` for photo analysis, as configured in `wrangler.jsonc`.
 4. Open the `workers.dev` URL. Load the sample chair for a manual-mode smoke test, then upload a photo and test Gemini with the workshop code.
 
+## OpenAI pilot and deployment verification
+
+The analysis backend supports OpenAI as the default provider. Set the following in the Worker's **Settings → Variables and Secrets** (runtime, not build-time): `AI_PROVIDER=openai`, `OPENAI_MODEL` (a supported image-input and structured-output reasoning model available to your API project), `OPENAI_REASONING_EFFORT=medium`, and `OPENAI_API_KEY` as a secret. Keep `APP_ACCESS_CODE` as a secret. Gemini is used only if explicitly selected; no automatic paid retries or provider fallback are performed.
+
+After a push to main, Workers Builds should execute the build and deploy commands above. Open the production Worker URL followed by `/api/analyze` in a browser (GET). The updated backend returns `version: provider-check-v2`, the selected provider/model, and whether the required runtime bindings are present. This check does not call either AI provider or validate the API key. A `POST required` response indicates that an older backend is still being served. Check Workers Builds separately from rollout history; rolling out an existing version does not fetch new GitHub source.
+
+Never put API keys or workshop access codes in GitHub. Verify the live provider before spending credits. To transfer the pilot to the owner, replace the runtime OpenAI secret, deploy, verify and revoke the old key.
+
 ## Print workflow
 - Reference views and sample are estimates; not orthographic reconstruction. Capture side/front/top straight-on photos with known dimensions in the same plane. Manual trace independently scales horizontal and vertical bounding extents; perspective is NOT corrected. Curves are polylines, not CNC-certified splines. Only planar parts are supported. Compound curves, hidden joints, joinery allowances, strength, load testing and fit require qualified manufacturer review.
 - Set exact physical dimensions in inches for each contour; verify full outline, holes, thickness and mirror count. Stock thickness is a separate parameter. Verify structural webs, grain, joinery and stability using a prototype. Do not rely on automated checks to certify safety. Rail sizes are shoulder spans in demo; add joint allowances as appropriate.
